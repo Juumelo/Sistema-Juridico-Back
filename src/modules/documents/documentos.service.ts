@@ -1,6 +1,6 @@
-import { supabase  } from "../lib/supabase.js";
-import { deleteBlob } from "../lib/blob.js";
-import { AppError } from "../errors/AppError.js";
+import { supabase  } from "../../config/supabase.js";
+import { deleteBlob } from "../../config/blob.js";
+import { AppError } from "../../errors/AppError.js";
 
 interface RemoverDocumentoDTO {
   processoId: string;

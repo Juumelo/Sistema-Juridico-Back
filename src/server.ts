@@ -1,14 +1,8 @@
 import "dotenv/config"; // 👈 SEMPRE PRIMEIRA LINHA
-
-console.log("ENV TEST:", {
-  SUPABASE_URL: process.env.SUPABASE_URL,
-  SUPABASE_ANON_KEY: process.env.SUPABASE_ANON_KEY?.slice(0, 10),
-});
-
 import express from "express";
 import cors from "cors";
 
-import { routes } from "./routes/index.js";
+import routes from "./routes.js";
 import { errorMiddleware } from "./middlewares/error.middleware.js";
 
 const app = express();

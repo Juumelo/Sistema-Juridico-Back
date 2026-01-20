@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from "express";
-import { supabase } from "../lib/supabase.js";
+import { supabase } from "../config/supabase.js";
 
-export async function auth(req: Request, res: Response, next: NextFunction) {
+export async function authMiddleware(req: Request, res: Response, next: NextFunction) {
   const authHeader = req.headers.authorization;
 
   if (!authHeader) {
@@ -18,6 +18,10 @@ export async function auth(req: Request, res: Response, next: NextFunction) {
     return res.status(401).json({ error: "Unauthorized" });
   }
 
-  req.user = user; // 👈 extensão do Request
+  req.user = {
+    id: user.id,
+    email: user.email
+  };
+
   next();
 }

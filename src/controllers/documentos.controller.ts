@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { DocumentosService } from "../services/documentos.service.js";
+import { DocumentosService } from "../modules/documents/documentos.service.js";
 
 export class DocumentosController {
   static async remover(req: Request, res: Response) {
